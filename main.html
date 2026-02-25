@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Jogo - Shadow of the Raven</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="caixa-principal">
+        <h1>Shadow of the Raven</h1>
+        
+        <div class="abas">
+            <button class="tab-btn active" onclick="abrirAba(event, 'sobre')">Sobre o Jogo</button>
+            <button class="tab-btn" onclick="abrirAba(event, 'historia')">História</button>
+            <button class="tab-btn" onclick="abrirAba(event, 'download')">Download</button>
+        </div>
+
+        <div id="sobre" class="conteudo-aba active">
+            <h2>Sobre o Jogo</h2>
+            <p>Desenvolvido como Trabalho de Conclusão de Curso em Desenvolvimento de Sistemas, 
+               Shadow of the Raven narra a jornada de Nérvac, um guerreiro marcado pela vingança, em sua luta para reivindicar o reino de Helheim.</p>
+            <div class="info-box">
+                <p><strong>Feito por:</strong> Arthur, Stefani e Yohan</p>
+                <p><strong>Plataforma:</strong> PC (Windows)</p>
+            </div>
+            <h2>Mecanicas do Jogo</h2>
+            <a>Teclas A e D para direita e esquerda, shift para rolamento e E para beber poção</a>
+            <img src="Mecanica jogo.png" alt="Demonstração das mecânicas do jogo" class="imagem-jogo">
+            
+        </div>
+
+        <div id="historia" class="conteudo-aba">
+            <h2>A Lenda de Névarc</h2>
+
+            <p class="indicacao-leitura" onclick="toggleHistoria()" style="cursor: pointer;">
+                ↓ Clique para ler a história completa ↓
+            </p>
+
+            <div id="texto-historia" class="caixa-texto-historia" style="display: none;">
+                <p>Em Helheim, o Reino dos Mortos, habita Hela e seus fiéis servos, em sua maioria, corvos. Eles que percorrem os mundos em busca das almas cujo tempo chegou, conduzindo-as até o julgamento final. Assim tem sido desde o princípio dos tempos.</p>
+
+                <p>Os corvos não veem Hela apenas como sua Rainha e mestre, mas também como uma mentora que lhes deu forma e propósito. Contudo, entre todos, existe um que se destaca. Ele não nasceu de pai nem de mãe, e por isso não possui um verdadeiro nome. Ainda assim, é chamado de Névarc - aquele que guia as almas pela névoa até o arco do julgamento.</p>
+
+                <p>Forjado nas trevas de Helheim e treinado diretamente pela própria Morte, Névarc cresceu em poder e sabedoria. Entre os corvos, tornou-se uma lenda viva: respeitado, temido e seguido como um guia inquestionável.</p>
+
+                <p>Com o passar do tempo, Nérvac era visto tão grande e poderoso quanto a Deusa que serviam. Então, sendo o mais sábio no reino dos mortos, Nérvac sabia que era capaz de virar os corvos contra sua mentora, mas não era isso o seu desejo. Sendo um corvo muito orgulhoso ele queria ser maior que todos a sua volta, possuindo uma sede de poder insaciável.</p>
+
+                <p>Hela no entanto, era quase onisciente em Helheim e tinha noção da idolatria que seus servos tinham sobre Nérvac. Porem, Hela acreditava que poderia conter seu discípulo, fazendo ele se submeter a ela e se ajoelhar perante todos os corvos. Isso conteve os servos de Hela mas custou muito para Hela.</p>
+
+                <p>Nérvac teve seu orgulho ferido e cedeu para o seu próprio desejo de poder. O corvo da névoa chegou ao ápice do Poder, sendo equiparado com um Deus. Porem, mesmo com todo seu poder, sabedoria e respeito entre todos, ele ainda era apenas um servo entre milhões. Único caminho logico era ser maior que sua mentora e sentar no trono de Helheim.</p>
+
+                <p>Assim Nérvac convoca todos os corvos, para partilhar suas ideias. Ele está cansado de servir e o único proposito dos corvos era a servidão eterna. Os corvos concordavam com as ideias, entretanto temiam Hela, mas deram seu apoio a Nérvac, nesse ponto nada mais poderia pará-lo.</p>
+
+                <p>Hela ao saber disso, se enfurece, e com isso, tenta matar Nérvac, mas ele já tinha previsto e partiu antes que sua Rainha tentasse algo. Se vendo sem opção a Deusa da morte decide punir seus servos e executa 100 corvos na frente de todo seu povo. Iniciando assim o Reino do Terror.</p>
+
+                <p>Névarc percebeu a intenção de sua mentora. E com isso, recorreu a um caminho solitário, indo em busca das Nornas, um trio de Deusas compostas por Urd, Verdandi e Skuld. Ao encontrar as Nornas, ele se depara com as três sem vida.</p>
+
+                <p>Antes da chegada de Nérvac as Nornas, um grupo de corvos fugitivos, que temiam a ira da Morte, pede se refugiam e ficam sobre a proteção das 3 Deusas, sabendo disso Hela mata as três e leva os corvos de volta a Hel. Percebendo que chegou tarde, Névarc decide libertar seus irmãos e se prepara para um confronto final com sua mestre. Então ele, pega a arma ancestral Kurozai, conhecida como foice negra.</p>
+
+                <p>Assim, ele retorna ao lugar que um dia chamou de lar, não por orgulho, nem pela sede de poder, mas para cumprir o destino que lhe foi imposto. Nérvac volta movido pela dor e pelo juramento feito aos irmãos que teve arrancados por aquela que um dia venerou. Agora, não resta devoção… apenas a justiça implacável de quem leva a névoa da morte até a sua Rainha.</p>
+            </div>
+        </div>
+
+        <div id="download" class="conteudo-aba">
+            <h2>Pronto para a Jornada?</h2>
+            <p>Baixe a versão completa do Shadow of the Raven em um arquivo comprimido abaixo.</p>
+    
+            <a href="Shadow of the Raven.zip" class="btn-download">
+                BAIXAR JOGO (.ZIP)
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function abrirAba(evt, nomeAba) {
+            var i, conteudo, tablinks;
+            conteudo = document.getElementsByClassName("conteudo-aba");
+            for (i = 0; i < conteudo.length; i++) {
+                conteudo[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(nomeAba).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Função para mostrar/esconder a história
+        function toggleHistoria() {
+            var texto = document.getElementById("texto-historia");
+            var btn = document.querySelector(".indicacao-leitura");
+
+            if (texto.style.display === "none") {
+                texto.style.display = "block";
+                btn.innerHTML = "↑ Fechar história ↑";
+            } else {
+                texto.style.display = "none";
+                btn.innerHTML = "↓ Clique para ler a história completa ↓";
+            }
+        }
+    </script>
+</body>
+</html>
